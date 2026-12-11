@@ -1,0 +1,12 @@
+This release includes source files copied from the local NVIDIA NeMo ASR runtime.
+Retain the original per-file copyright/license headers and the root LICENSE.
+Audio transforms include the torchaudio BSD license within the source file.
+The runtime subset is not an unmodified upstream NeMo distribution.
+Models supplied for inference may include the NVIDIA Nemotron Speech Streaming EN
+0.6B backbone and tokenizer. Their original model terms continue to apply.
+SV-Speech audio is not redistributed in this package. Split transcripts and
+metadata retain the dataset's original terms; code licensing does not relicense them.
+
+The English text normalization sources and spelling dictionary in
+whisper_normalizer/ are copied from whisper-normalizer 0.1.12.
+They are distributed under the MIT license in whisper_normalizer/LICENSE.
