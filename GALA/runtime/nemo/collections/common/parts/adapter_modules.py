@@ -190,7 +190,7 @@ class LatentRNNFormerAdapter(LinearAdapter):
         self.up = nn.Linear(dim, in_features)
         self.ctgm = CausalTemporalGate(dim)
         self.glsa = GroupedLocalSelfAttention(dim, num_groups)
-        self.gate = DynamicResidualGate(in_features, dim)
+        self.gate = DynamicResidualGate(dim)
 
         self.stream_ids = None
         self.stream_cache = {}
@@ -225,4 +225,4 @@ class LatentRNNFormerAdapter(LinearAdapter):
     def forward(self, x):
         z = self._ctgm(self.activation(self.down(self.norm(x))))
         enhanced = self.glsa(z)
-        return self.gate(x, enhanced) * self.up(enhanced)
+        return self.gate(z, enhanced) * self.up(enhanced)
